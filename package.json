@@ -1,0 +1,19 @@
+{
+  "name": "clarity-log-sentinel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Clarity Log Sentinel monorepo",
+  "scripts": {
+    "dev": "npm run build -w @clarity/shared && concurrently -n web,api -c blue,green \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm run dev -w web",
+    "dev:api": "npm run dev -w api",
+    "build": "npm run build -w @clarity/shared && npm run build -w api && npm run build -w web"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
